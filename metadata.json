@@ -1,0 +1,6 @@
+{
+  "name": "APEX REFLEX",
+  "description": "Lights Out reaction test, Track Reflex target grid, and Shift Master RPM timing game with AI race engineer telemetry debrief.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

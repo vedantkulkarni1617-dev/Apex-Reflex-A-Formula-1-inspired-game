@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-obsidian: #08090C;
+    --color-crimson: #FF1E3C;
+    --color-cyan: #00F0FF;
+    --color-gold: #FFD700;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #08090C;
+    color: #F4F6FA;
+    font-family: var(--font-display);
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep obsidian carbon-fiber weave texture with subtle directional vignette */
+.carbon-bg {
+  background-color: #08090C;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 30, 60, 0.08), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0, 240, 255, 0.05), transparent 68%),
+    linear-gradient(27deg, #0D0F14 5px, transparent 5px),
+    linear-gradient(207deg, #0D0F14 5px, transparent 5px),
+    linear-gradient(27deg, #101319 5px, transparent 5px),
+    linear-gradient(207deg, #101319 5px, transparent 5px),
+    linear-gradient(90deg, #0A0C10 10px, transparent 10px),
+    linear-gradient(#0A0C10 25%, #0C0E13 25%, #0C0E13 50%, transparent 50%, transparent 75%, #0E1117 75%, #0E1117);
+  background-position: 0 0, 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+  background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+}
+
+/* Fine motorsport telemetry grid overlay */
+.track-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Realistic gantry lens casing */
+.gantry-housing {
+  background: linear-gradient(180deg, #1B1E26 0%, #101218 45%, #090B0F 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.9),
+    0 18px 45px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.light-socket {
+  background: radial-gradient(circle at 50% 35%, #16181F 0%, #090A0E 70%, #040507 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.95),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.bulb-off {
+  background:
+    radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.09) 0%, transparent 28%),
+    radial-gradient(circle at 50% 50%, #261216 0%, #14080A 62%, #080405 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.bulb-on {
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 235, 235, 0.92) 0%, rgba(255, 90, 105, 0.9) 22%, #FF1E3C 58%, #9E0018 100%);
+  box-shadow:
+    0 0 18px rgba(255, 30, 60, 0.95),
+    0 0 42px rgba(255, 30, 60, 0.65),
+    0 0 76px rgba(255, 30, 60, 0.35),
+    inset 0 -4px 10px rgba(90, 0, 12, 0.65);
+  animation: halo-pulse 0.85s ease-in-out infinite alternate;
+}
+
+.bulb-go {
+  background:
+    radial-gradient(circle at 38% 28%, rgba(235, 255, 248, 0.95) 0%, rgba(80, 255, 195, 0.9) 24%, #00E88F 58%, #007A4D 100%);
+  box-shadow:
+    0 0 18px rgba(0, 232, 143, 0.95),
+    0 0 44px rgba(0, 232, 143, 0.55),
+    inset 0 -4px 10px rgba(0, 60, 35, 0.6);
+}
+
+.bulb-reflection {
+  background: linear-gradient(180deg, rgba(255, 30, 60, 0.28) 0%, transparent 100%);
+  filter: blur(10px);
+  transform: scaleY(0.45);
+}
+
+/* Specular top sheen for glassmorphic telemetry card */
+.telemetry-glass {
+  background: linear-gradient(160deg, rgba(20, 23, 31, 0.92) 0%, rgba(10, 12, 16, 0.96) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 80px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+@keyframes halo-pulse {
+  from {
+    filter: brightness(0.96);
+  }
+  to {
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes micro-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-3px, -1px, 0); }
+  80% { transform: translate3d(3px, 1px, 0); }
+}
+
+@keyframes heavy-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-7px, 4px, 0); }
+  30% { transform: translate3d(7px, -4px, 0); }
+  45% { transform: translate3d(-5px, -3px, 0); }
+  60% { transform: translate3d(5px, 3px, 0); }
+  75% { transform: translate3d(-2px, 2px, 0); }
+}
+
+@keyframes jump-flash {
+  0% { opacity: 0.95; }
+  40% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-micro-shake {
+  animation: micro-shake 170ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-heavy-shake {
+  animation: heavy-shake 240ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-jump-flash {
+  animation: jump-flash 520ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modal-in 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-on,
+  .animate-micro-shake,
+  .animate-heavy-shake,
+  .animate-jump-flash,
+  .animate-modal-in,
+  .animate-bar-grow {
+    animation: none !important;
+  }
+}
